@@ -1,0 +1,82 @@
+mport React, { useRef } from 'react';
+import './SpecialOffers.css';
+
+// डमी डेटा (यूजर की मांग के अनुसार 12 आइटम तक बढ़ाया गया है)
+const productData = [
+  { id: 1, name: 'Baseball Cap', originalPrice: '129.00', salePrice: '68.00', image: 'cap-placeholder.jpg', isSale: true },
+  { id: 2, name: 'Stainless Steel Water Bottle', price: '199.00', image: 'bottle-placeholder.jpg' },
+  { id: 3, name: 'Essential Oil Diffuser', price: '119.00', image: 'diffuser-placeholder.jpg' },
+  { id: 4, name: 'Textured Loop Earrings', price: '269.00', image: 'earrings-placeholder.jpg' },
+  { id: 5, name: 'Crew T-Shirt', price: '120.00', image: 'tshirt-placeholder.jpg' },
+  { id: 6, name: 'Casual Sneakers', price: '99.00', image: 'shoes-placeholder.jpg' },
+  { id: 7, name: 'Leather Wallet', price: '75.00', image: 'wallet-placeholder.jpg' },
+  { id: 8, name: 'Smartwatch', price: '349.00', image: 'watch-placeholder.jpg' },
+  { id: 9, name: 'Laptop Backpack', price: '150.00', image: 'bag-placeholder.jpg' },
+  { id: 10, name: 'Wireless Headphones', price: '180.00', image: 'headphones-placeholder.jpg' },
+  { id: 11, name: 'Yoga Mat', price: '45.00', image: 'mat-placeholder.jpg' },
+  { id: 12, name: 'Sunglasses', price: '85.00', image: 'sunglasses-placeholder.jpg' },
+];
+
+const SpecialOffers = () => {
+  const scrollRef = useRef(null);
+
+  // Scroll function for left/right buttons
+  const scroll = (scrollOffset) => {
+    if (scrollRef.current) {
+      // scrollBy() method का उपयोग smooth scrolling के लिए
+      scrollRef.current.scrollBy({
+        left: scrollOffset,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  return (
+    <div className="special-offers-container">
+      <div className="header-bar">
+        <h1>Special Offers</h1>
+        <button className="shop-all-btn">Shop All</button>
+      </div>
+
+      <div className="carousel-wrapper">
+        {/* Left Arrow Button */}
+        <button className="scroll-btn left" onClick={() => scroll(-300)}>
+          &lt;
+        </button>
+
+        {/* Product List Container (The scrollable element) */}
+        <div className="product-list" ref={scrollRef}>
+          {productData.map((product) => (
+            <div key={product.id} className="product-card">
+              <div className={`product-image-container product-${product.id}`}>
+                {product.isSale && <span className="sale-badge">Sale</span>}
+                {/* Image will be set via CSS background-image for styling purposes */}
+              </div>
+              <div className="product-details">
+                <p className="product-name">{product.name}</p>
+                <p className="product-price">
+                  {product.isSale ? (
+                    <>
+                      <span className="original-price">${product.originalPrice}</span>
+                      <span className="sale-price">${product.salePrice}</span>
+                    </>
+                  ) : (
+                    <span className="current-price">${product.price}</span>
+                  )}
+                </p>
+                <button className="add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Right Arrow Button */}
+        <button className="scroll-btn right" onClick={() => scroll(300)}>
+          &gt;
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default SpecialOffers;
